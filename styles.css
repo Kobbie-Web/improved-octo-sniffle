@@ -1,0 +1,146 @@
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --dark-bg: #1a1a2e;
+    --light-text: #ffffff;
+    --button-hover: #5568d3;
+    --operator-color: #f093fb;
+    --equals-color: #4facfe;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.calculator {
+    background: var(--dark-bg);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.display {
+    margin-bottom: 20px;
+}
+
+#display {
+    width: 100%;
+    padding: 20px;
+    font-size: 2.5rem;
+    text-align: right;
+    border: none;
+    background: #2d2d44;
+    color: var(--light-text);
+    border-radius: 10px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+#display:focus {
+    outline: none;
+    background: #3a3a52;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    padding: 20px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 10px;
+    background: #2d2d44;
+    color: var(--light-text);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--button-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.clear {
+    background: #ff6b6b;
+    grid-column: span 2;
+}
+
+.clear:hover {
+    background: #ff5252;
+}
+
+.operator {
+    background: var(--operator-color);
+}
+
+.operator:hover {
+    background: #f082e1;
+}
+
+.decimal {
+    background: #2d2d44;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.equals {
+    background: var(--equals-color);
+    grid-column: span 1;
+}
+
+.equals:hover {
+    background: #3d9cfd;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .calculator {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    #display {
+        font-size: 2rem;
+        padding: 15px;
+    }
+
+    .btn {
+        padding: 15px;
+        font-size: 1.2rem;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+}
